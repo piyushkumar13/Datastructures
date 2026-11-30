@@ -45,6 +45,7 @@ public class JavaConcepts {
         list.add("Birendra");
 
         Collections.sort(list); // uses merge sort
+        Collections.reverse(list); // reversing list
         System.out.println("list : "+ list);
 
 
@@ -53,16 +54,19 @@ public class JavaConcepts {
         System.out.println("Array is : " + Arrays.toString(arr));
     }
 
-    void checkLinkedListCollection(){
+    static void checkLinkedListCollection(){
 
         LinkedList<String> list = new LinkedList<>();
 
         /* Following makes the java linked list as the stack. */
         list.addFirst("Piyush");
+        list.addFirst("Kumar");
+        list.addFirst("Abhi");
+        list.addFirst("K");
         list.removeFirst();
 
         /* Following makes the java linked list as the queue. */
-        list.addLast("Kumar");
+        list.addLast("Ankit");
         list.removeFirst();
 
         /* Some additional methods of LinkedList. */
@@ -114,6 +118,9 @@ public class JavaConcepts {
         minHeap.remove();
 
         Queue<Integer> maxHeapWithComparator = new PriorityQueue<>((i1, i2) -> Integer.compare(i2, i1)); // max-heap
+//        Queue<Integer> maxHeapWithComparator = new PriorityQueue<>((i1, i2) -> i1.compareTo(i2)); // max-heap - we can also write like this.
+//        Queue<Integer> maxHeapWithComparator = new PriorityQueue<>(Integer::compareTo); // max-heap - we can also write like this.
+
         Queue<Person> minHeapWithComparator2 = new PriorityQueue<>(new AgeComparator()); // min-heap as per age comparator
         minHeapWithComparator2.add(new Person("Pk", 36, 1));
         minHeapWithComparator2.add(new Person("Sk", 10, 1));
@@ -180,11 +187,20 @@ public class JavaConcepts {
         System.out.println("returnTypeOfPutIfIsValue2 : " + returnTypeOfPutIfIsValue2);
 
         /* ###### ComputeIf ######## */
+
+        System.out.println("Map at before compute method is : " + map);
+
         String returnTypeOfComputeIsValue1 = map.computeIfPresent(5, (key, value) -> value + " " + "Karan");
         System.out.println("returnTypeOfComputeIsValue1 : " + returnTypeOfComputeIsValue1);
 
-        String returnTypeOfComputeIsValue2 = map.computeIfAbsent(10, key -> "Hello");
+        String returnTypeOfComputeIsValue2 = map.computeIfPresent(12, (key, value) -> value + " " + "new val");
         System.out.println("returnTypeOfComputeIsValue2 : " + returnTypeOfComputeIsValue2);
+
+        String returnTypeOfComputeIsValue3 = map.computeIfAbsent(10, key -> "Hello");
+        System.out.println("returnTypeOfComputeIsValue3 : " + returnTypeOfComputeIsValue3);
+
+        String returnTypeOfComputeIsValue4 = map.computeIfAbsent(13, key -> "New value");
+        System.out.println("returnTypeOfComputeIsValue4 : " + returnTypeOfComputeIsValue4);
 
         System.out.println("Map is : " + map);
 
@@ -223,13 +239,15 @@ public class JavaConcepts {
 
         /* Reverse Array of object. */
         String[] strArray = new String[]{"A", "B", "C"};
-        Collections.reverse(Arrays.asList(strArray));
+        Collections.reverse(Arrays.asList(strArray)); // we can also write List.of(strArray); which also returns immutable list.
         System.out.println("Reverse array is : " + Arrays.toString(strArray));
     }
 
     public static void main(String[] args) {
 
         checkCollectionsSort();
+
+        checkLinkedListCollection();
 
         checkQueue();
 
