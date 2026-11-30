@@ -5,7 +5,7 @@
  *  THIS PROGRAM IS CONFIDENTIAL AND PROPRIETARY TO GOTO
  *  AND CONSTITUTES A VALUABLE TRADE SECRET.
  */
-package com.datastructures.miscellaneous;
+package com.datastructures.misc;
 
 /**
  * @author Piyush Kumar.

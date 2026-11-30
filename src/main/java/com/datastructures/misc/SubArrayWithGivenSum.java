@@ -5,7 +5,7 @@
  *  THIS PROGRAM IS CONFIDENTIAL AND PROPRIETARY TO GOTO
  *  AND CONSTITUTES A VALUABLE TRADE SECRET.
  */
-package com.datastructures.miscellaneous;
+package com.datastructures.misc;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
